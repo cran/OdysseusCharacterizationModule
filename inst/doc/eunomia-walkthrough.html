@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>OdysseusCharacterizationModule — Eunomia Walkthrough</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">OdysseusCharacterizationModule — Eunomia
+Walkthrough</h1>
+
+
+
+<p>This vignette demonstrates every major feature of
+<strong>OdysseusCharacterizationModule</strong> using the <a href="https://ohdsi.github.io/Eunomia/">Eunomia</a> synthetic OMOP CDM
+database.</p>
+<div id="prerequisites" class="section level2">
+<h2>Prerequisites</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="cf">for</span>(package <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;DatabaseConnector&quot;</span>, <span class="st">&quot;Eunomia&quot;</span>)) {</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(package, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>    <span class="fu">install.packages</span>(package)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  }</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(OdysseusCharacterizationModule)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="fu">library</span>(DatabaseConnector)</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="fu">library</span>(Eunomia)</span></code></pre></div>
+</div>
+<div id="connect-to-eunomia-and-create-cohorts" class="section level2">
+<h2>1. Connect to Eunomia and create cohorts</h2>
+<p>Eunomia ships four built-in cohorts — <em>Celecoxib</em> (id = 1),
+<em>Diclofenac</em> (id = 2), <em>GiBleed</em> (id = 3), and
+<em>NSAIDs</em> (id = 4).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>connectionDetails <span class="ot">&lt;-</span> <span class="fu">getEunomiaConnectionDetails</span>()</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>Eunomia<span class="sc">::</span><span class="fu">createCohorts</span>(connectionDetails)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>connection <span class="ot">&lt;-</span> <span class="fu">connect</span>(connectionDetails)</span></code></pre></div>
+<p>Verify the cohort table:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>cohortCounts <span class="ot">&lt;-</span> <span class="fu">querySql</span>(connection, <span class="st">&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="st">  SELECT cohort_definition_id, COUNT(*) AS cnt</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="st">  FROM main.cohort</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="st">  GROUP BY cohort_definition_id</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="st">  ORDER BY cohort_definition_id</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="st">&quot;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>cohortCounts</span></code></pre></div>
+<p>We will characterise the <strong>Celecoxib</strong> new-user cohort
+(id = 1) throughout this vignette.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>COHORT_ID   <span class="ot">&lt;-</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>CDM_SCHEMA  <span class="ot">&lt;-</span> <span class="st">&quot;main&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>COHORT_TBL  <span class="ot">&lt;-</span> <span class="st">&quot;cohort&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>TEMP_SCHEMA <span class="ot">&lt;-</span> <span class="st">&quot;main&quot;</span>   <span class="co"># SQLite temp-table emulation</span></span></code></pre></div>
+</div>
+<div id="define-analysis-windows" class="section level2">
+<h2>2. Define analysis windows</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>windows <span class="ot">&lt;-</span> <span class="fu">defineAnalysisWindows</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">startDays =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">365</span>, <span class="dv">1</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">endDays   =</span> <span class="fu">c</span>(  <span class="sc">-</span><span class="dv">1</span>, <span class="dv">365</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>windows</span></code></pre></div>
+</div>
+<div id="base-feature-condition-occurrence-start-type" class="section level2">
+<h2>3. Base feature — Condition Occurrence (start type)</h2>
+<p>The simplest case: one domain, start-date logic, aggregated.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>plan_cond <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>  ),</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>)</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>specs_cond <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_cond,</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>)</span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Specs generated:&quot;</span>, <span class="fu">length</span>(specs_cond), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a>results_cond <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a>  connection, specs_cond,</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a>)</span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a><span class="fu">head</span>(results_cond[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-drug-exposure" class="section level2">
+<h2>4. Base feature — Drug Exposure</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>plan_drug <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>  ),</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>)</span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>specs_drug <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_drug,</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a>)</span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a>results_drug <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a>  connection, specs_drug,</span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a>)</span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a></span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="fu">head</span>(results_drug[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-condition-era-overlap-type" class="section level2">
+<h2>5. Base feature — Condition Era (overlap type)</h2>
+<p>Overlap logic checks whether the era period overlaps the analysis
+window, rather than simply checking the start date.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>plan_era <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>  ),</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>)</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>specs_era <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_era,</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>)</span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a>results_era <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a>  connection, specs_era,</span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a>)</span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a><span class="fu">head</span>(results_era[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-drug-era-overlap-type" class="section level2">
+<h2>6. Base feature — Drug Era (overlap type)</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>plan_dera <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>  ),</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>)</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>specs_dera <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_dera,</span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>)</span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a>results_dera <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a>  connection, specs_dera,</span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a>)</span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a></span>
+<span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a><span class="fu">head</span>(results_dera[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-procedure-occurrence" class="section level2">
+<h2>7. Base feature — Procedure Occurrence</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>plan_proc <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>  ),</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>)</span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>specs_proc <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_proc,</span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a>)</span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a>results_proc <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a>  connection, specs_proc,</span>
+<span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb10-32"><a href="#cb10-32" tabindex="-1"></a>)</span>
+<span id="cb10-33"><a href="#cb10-33" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" tabindex="-1"></a><span class="fu">head</span>(results_proc[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-measurement" class="section level2">
+<h2>8. Base feature — Measurement</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>plan_meas <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>  ),</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>)</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a>specs_meas <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_meas,</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a>)</span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a>results_meas <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a>  connection, specs_meas,</span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a>)</span>
+<span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a></span>
+<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a><span class="fu">head</span>(results_meas[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="base-feature-observation" class="section level2">
+<h2>9. Base feature — Observation</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>plan_obs <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  ),</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>)</span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>specs_obs <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_obs,</span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a>)</span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a></span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>results_obs <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a>  connection, specs_obs,</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>)</span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a></span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a><span class="fu">head</span>(results_obs[[<span class="st">&quot;1001&quot;</span>]])</span></code></pre></div>
+</div>
+<div id="base-feature-visit-occurrence-overlap-type" class="section level2">
+<h2>10. Base feature — Visit Occurrence (overlap type)</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>plan_visit <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>  ),</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>)</span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>specs_visit <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_visit,</span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a>)</span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a></span>
+<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a>results_visit <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a>  connection, specs_visit,</span>
+<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a>)</span>
+<span id="cb13-33"><a href="#cb13-33" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a><span class="fu">head</span>(results_visit[[<span class="st">&quot;1001&quot;</span>]])</span></code></pre></div>
+</div>
+<div id="non-aggregated-patient-level-output" class="section level2">
+<h2>11. Non-aggregated (patient-level) output</h2>
+<p>Setting <code>aggregated = FALSE</code> returns one row per
+patient-concept pair instead of summing across patients.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>specs_raw <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_cond,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">FALSE</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>)</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>results_raw <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>  connection, specs_raw,</span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>)</span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Patient-level rows (window 1):&quot;</span>, <span class="fu">nrow</span>(results_raw[[<span class="st">&quot;1001&quot;</span>]]), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="fu">head</span>(results_raw[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="multiple-domains-at-once" class="section level2">
+<h2>12. Multiple domains at once</h2>
+<p>Enable several domains in a single plan for an integrated
+analysis.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>plan_multi <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;overlap&quot;</span>),</span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>  ),</span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>)</span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a></span>
+<span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a>specs_multi <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb15-19"><a href="#cb15-19" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_multi,</span>
+<span id="cb15-20"><a href="#cb15-20" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb15-21"><a href="#cb15-21" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb15-22"><a href="#cb15-22" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb15-23"><a href="#cb15-23" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb15-24"><a href="#cb15-24" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb15-25"><a href="#cb15-25" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb15-26"><a href="#cb15-26" tabindex="-1"></a>)</span>
+<span id="cb15-27"><a href="#cb15-27" tabindex="-1"></a></span>
+<span id="cb15-28"><a href="#cb15-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Total specs:&quot;</span>, <span class="fu">length</span>(specs_multi), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb15-29"><a href="#cb15-29" tabindex="-1"></a></span>
+<span id="cb15-30"><a href="#cb15-30" tabindex="-1"></a>results_multi <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb15-31"><a href="#cb15-31" tabindex="-1"></a>  connection, specs_multi,</span>
+<span id="cb15-32"><a href="#cb15-32" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb15-33"><a href="#cb15-33" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb15-34"><a href="#cb15-34" tabindex="-1"></a>)</span>
+<span id="cb15-35"><a href="#cb15-35" tabindex="-1"></a></span>
+<span id="cb15-36"><a href="#cb15-36" tabindex="-1"></a><span class="co"># Summary across all specs</span></span>
+<span id="cb15-37"><a href="#cb15-37" tabindex="-1"></a>summary_df <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(results_multi), <span class="cf">function</span>(nm) {</span>
+<span id="cb15-38"><a href="#cb15-38" tabindex="-1"></a>  df <span class="ot">&lt;-</span> results_multi[[nm]]</span>
+<span id="cb15-39"><a href="#cb15-39" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">analysis_id =</span> nm, <span class="at">rows =</span> <span class="fu">nrow</span>(df), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-40"><a href="#cb15-40" tabindex="-1"></a>}))</span>
+<span id="cb15-41"><a href="#cb15-41" tabindex="-1"></a>summary_df</span></code></pre></div>
+</div>
+<div id="cohort-features-using-gibleed-cohort-as-a-covariate" class="section level2">
+<h2>13. Cohort features — Using GiBleed cohort as a covariate</h2>
+<p>Use pre-defined cohorts as binary covariates. Here we test whether
+Celecoxib patients overlap with the GiBleed cohort.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>plan_cohort <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>  ),</span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>  <span class="at">useCohortFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>    <span class="at">include         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a>    <span class="at">type            =</span> <span class="st">&quot;start&quot;</span>,</span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a>    <span class="at">cohortIds       =</span> <span class="fu">c</span>(<span class="dv">3</span><span class="dt">L</span>, <span class="dv">4</span><span class="dt">L</span>),</span>
+<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a>    <span class="at">cohortNames     =</span> <span class="fu">c</span>(<span class="st">&quot;GiBleed&quot;</span>, <span class="st">&quot;NSAIDs&quot;</span>),</span>
+<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a>    <span class="at">cohortTable     =</span> <span class="st">&quot;cohort&quot;</span>,</span>
+<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a>    <span class="at">covariateSchema =</span> <span class="st">&quot;main&quot;</span></span>
+<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a>  ),</span>
+<span id="cb16-22"><a href="#cb16-22" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" tabindex="-1"></a>)</span>
+<span id="cb16-24"><a href="#cb16-24" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" tabindex="-1"></a>specs_cohort <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb16-26"><a href="#cb16-26" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_cohort,</span>
+<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb16-28"><a href="#cb16-28" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb16-29"><a href="#cb16-29" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb16-30"><a href="#cb16-30" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb16-31"><a href="#cb16-31" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb16-32"><a href="#cb16-32" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb16-33"><a href="#cb16-33" tabindex="-1"></a>)</span>
+<span id="cb16-34"><a href="#cb16-34" tabindex="-1"></a></span>
+<span id="cb16-35"><a href="#cb16-35" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Cohort feature specs:&quot;</span>, <span class="fu">length</span>(specs_cohort), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb16-36"><a href="#cb16-36" tabindex="-1"></a></span>
+<span id="cb16-37"><a href="#cb16-37" tabindex="-1"></a>results_cohort <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb16-38"><a href="#cb16-38" tabindex="-1"></a>  connection, specs_cohort,</span>
+<span id="cb16-39"><a href="#cb16-39" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb16-40"><a href="#cb16-40" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb16-41"><a href="#cb16-41" tabindex="-1"></a>)</span>
+<span id="cb16-42"><a href="#cb16-42" tabindex="-1"></a></span>
+<span id="cb16-43"><a href="#cb16-43" tabindex="-1"></a><span class="co"># Show results for every cohort feature spec</span></span>
+<span id="cb16-44"><a href="#cb16-44" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(results_cohort)) {</span>
+<span id="cb16-45"><a href="#cb16-45" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- Analysis&quot;</span>, nm, <span class="st">&quot;---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb16-46"><a href="#cb16-46" tabindex="-1"></a>  <span class="fu">print</span>(results_cohort[[nm]])</span>
+<span id="cb16-47"><a href="#cb16-47" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="cohort-features-overlap-type" class="section level2">
+<h2>14. Cohort features — Overlap type</h2>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>plan_coh_ov <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a>  ),</span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a>  <span class="at">useCohortFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a>    <span class="at">include         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a>    <span class="at">type            =</span> <span class="st">&quot;overlap&quot;</span>,</span>
+<span id="cb17-17"><a href="#cb17-17" tabindex="-1"></a>    <span class="at">cohortIds       =</span> <span class="fu">c</span>(<span class="dv">3</span><span class="dt">L</span>),</span>
+<span id="cb17-18"><a href="#cb17-18" tabindex="-1"></a>    <span class="at">cohortNames     =</span> <span class="fu">c</span>(<span class="st">&quot;GiBleed&quot;</span>),</span>
+<span id="cb17-19"><a href="#cb17-19" tabindex="-1"></a>    <span class="at">cohortTable     =</span> <span class="st">&quot;cohort&quot;</span>,</span>
+<span id="cb17-20"><a href="#cb17-20" tabindex="-1"></a>    <span class="at">covariateSchema =</span> <span class="st">&quot;main&quot;</span></span>
+<span id="cb17-21"><a href="#cb17-21" tabindex="-1"></a>  ),</span>
+<span id="cb17-22"><a href="#cb17-22" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-23"><a href="#cb17-23" tabindex="-1"></a>)</span>
+<span id="cb17-24"><a href="#cb17-24" tabindex="-1"></a></span>
+<span id="cb17-25"><a href="#cb17-25" tabindex="-1"></a>specs_coh_ov <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb17-26"><a href="#cb17-26" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_coh_ov,</span>
+<span id="cb17-27"><a href="#cb17-27" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb17-28"><a href="#cb17-28" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb17-29"><a href="#cb17-29" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb17-30"><a href="#cb17-30" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb17-31"><a href="#cb17-31" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb17-32"><a href="#cb17-32" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb17-33"><a href="#cb17-33" tabindex="-1"></a>)</span>
+<span id="cb17-34"><a href="#cb17-34" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="#cb17-35" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Overlap flag:&quot;</span>, specs_coh_ov[[<span class="dv">1</span>]]<span class="sc">$</span>overlap, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb17-36"><a href="#cb17-36" tabindex="-1"></a></span>
+<span id="cb17-37"><a href="#cb17-37" tabindex="-1"></a>results_coh_ov <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb17-38"><a href="#cb17-38" tabindex="-1"></a>  connection, specs_coh_ov,</span>
+<span id="cb17-39"><a href="#cb17-39" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb17-40"><a href="#cb17-40" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb17-41"><a href="#cb17-41" tabindex="-1"></a>)</span>
+<span id="cb17-42"><a href="#cb17-42" tabindex="-1"></a></span>
+<span id="cb17-43"><a href="#cb17-43" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(results_coh_ov)) {</span>
+<span id="cb17-44"><a href="#cb17-44" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- Analysis&quot;</span>, nm, <span class="st">&quot;---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb17-45"><a href="#cb17-45" tabindex="-1"></a>  <span class="fu">print</span>(results_coh_ov[[nm]])</span>
+<span id="cb17-46"><a href="#cb17-46" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="sql-rendering-without-execution" class="section level2">
+<h2>15. SQL rendering without execution</h2>
+<p>You can inspect the generated SQL without a database connection using
+<code>renderSpecSql()</code> and <code>renderAllSpecSql()</code>.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>sql_default <span class="ot">&lt;-</span> <span class="fu">renderSpecSql</span>(specs_cond[[<span class="dv">1</span>]])</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;--- SQL Server (default) ---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">substr</span>(sql_default, <span class="dv">1</span>, <span class="dv">500</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">...</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<p>Translate to other dialects:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="cf">for</span> (dialect <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;postgresql&quot;</span>, <span class="st">&quot;redshift&quot;</span>, <span class="st">&quot;oracle&quot;</span>, <span class="st">&quot;spark&quot;</span>)) {</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- Dialect:&quot;</span>, dialect, <span class="st">&quot;---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  sql_translated <span class="ot">&lt;-</span> <span class="fu">renderSpecSql</span>(specs_cond[[<span class="dv">1</span>]], <span class="at">targetDialect =</span> dialect)</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">substr</span>(sql_translated, <span class="dv">1</span>, <span class="dv">400</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">...</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>}</span></code></pre></div>
+<p>Batch rendering:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>all_sql <span class="ot">&lt;-</span> <span class="fu">renderAllSpecSql</span>(specs_cond)</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Number of rendered SQL statements:&quot;</span>, <span class="fu">length</span>(all_sql), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Analysis IDs:&quot;</span>, <span class="fu">paste</span>(<span class="fu">names</span>(all_sql), <span class="at">collapse =</span> <span class="st">&quot;, &quot;</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</div>
+<div id="multiple-time-windows" class="section level2">
+<h2>16. Multiple time windows</h2>
+<p>The number of specs scales linearly with the number of windows.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>windows_8 <span class="ot">&lt;-</span> <span class="fu">defineAnalysisWindows</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>  <span class="at">startDays =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">365</span>, <span class="sc">-</span><span class="dv">180</span>, <span class="sc">-</span><span class="dv">90</span>, <span class="sc">-</span><span class="dv">30</span>, <span class="dv">1</span>, <span class="dv">31</span>, <span class="dv">91</span>, <span class="dv">181</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>  <span class="at">endDays   =</span> <span class="fu">c</span>(  <span class="sc">-</span><span class="dv">1</span>,  <span class="sc">-</span><span class="dv">1</span>,  <span class="sc">-</span><span class="dv">1</span>,  <span class="sc">-</span><span class="dv">1</span>, <span class="dv">30</span>, <span class="dv">90</span>, <span class="dv">180</span>, <span class="dv">365</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>)</span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a>plan_8w <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows_8,</span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-13"><a href="#cb21-13" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-14"><a href="#cb21-14" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-16"><a href="#cb21-16" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-17"><a href="#cb21-17" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-18"><a href="#cb21-18" tabindex="-1"></a>  ),</span>
+<span id="cb21-19"><a href="#cb21-19" tabindex="-1"></a>  <span class="at">useCohortFeatures     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb21-20"><a href="#cb21-20" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-21"><a href="#cb21-21" tabindex="-1"></a>)</span>
+<span id="cb21-22"><a href="#cb21-22" tabindex="-1"></a></span>
+<span id="cb21-23"><a href="#cb21-23" tabindex="-1"></a>specs_8w <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb21-24"><a href="#cb21-24" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_8w,</span>
+<span id="cb21-25"><a href="#cb21-25" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb21-26"><a href="#cb21-26" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb21-27"><a href="#cb21-27" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb21-28"><a href="#cb21-28" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb21-29"><a href="#cb21-29" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb21-30"><a href="#cb21-30" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb21-31"><a href="#cb21-31" tabindex="-1"></a>)</span>
+<span id="cb21-32"><a href="#cb21-32" tabindex="-1"></a></span>
+<span id="cb21-33"><a href="#cb21-33" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Specs with 8 windows:&quot;</span>, <span class="fu">length</span>(specs_8w), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb21-34"><a href="#cb21-34" tabindex="-1"></a></span>
+<span id="cb21-35"><a href="#cb21-35" tabindex="-1"></a>results_8w <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb21-36"><a href="#cb21-36" tabindex="-1"></a>  connection, specs_8w,</span>
+<span id="cb21-37"><a href="#cb21-37" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb21-38"><a href="#cb21-38" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb21-39"><a href="#cb21-39" tabindex="-1"></a>)</span>
+<span id="cb21-40"><a href="#cb21-40" tabindex="-1"></a></span>
+<span id="cb21-41"><a href="#cb21-41" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb21-42"><a href="#cb21-42" tabindex="-1"></a>  <span class="at">analysis_id =</span> <span class="fu">names</span>(results_8w),</span>
+<span id="cb21-43"><a href="#cb21-43" tabindex="-1"></a>  <span class="at">rows        =</span> <span class="fu">vapply</span>(results_8w, nrow, <span class="fu">integer</span>(<span class="dv">1</span>))</span>
+<span id="cb21-44"><a href="#cb21-44" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="combined-base-cohort-features-in-one-run" class="section level2">
+<h2>17. Combined — Base + Cohort features in one run</h2>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>plan_combined <span class="ot">&lt;-</span> <span class="fu">planAnalysis</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> windows,</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a>  ),</span>
+<span id="cb22-14"><a href="#cb22-14" tabindex="-1"></a>  <span class="at">useCohortFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb22-15"><a href="#cb22-15" tabindex="-1"></a>    <span class="at">include         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb22-16"><a href="#cb22-16" tabindex="-1"></a>    <span class="at">type            =</span> <span class="st">&quot;start&quot;</span>,</span>
+<span id="cb22-17"><a href="#cb22-17" tabindex="-1"></a>    <span class="at">cohortIds       =</span> <span class="fu">c</span>(<span class="dv">3</span><span class="dt">L</span>),</span>
+<span id="cb22-18"><a href="#cb22-18" tabindex="-1"></a>    <span class="at">cohortNames     =</span> <span class="fu">c</span>(<span class="st">&quot;GiBleed&quot;</span>),</span>
+<span id="cb22-19"><a href="#cb22-19" tabindex="-1"></a>    <span class="at">cohortTable     =</span> <span class="st">&quot;cohort&quot;</span>,</span>
+<span id="cb22-20"><a href="#cb22-20" tabindex="-1"></a>    <span class="at">covariateSchema =</span> <span class="st">&quot;main&quot;</span></span>
+<span id="cb22-21"><a href="#cb22-21" tabindex="-1"></a>  ),</span>
+<span id="cb22-22"><a href="#cb22-22" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-23"><a href="#cb22-23" tabindex="-1"></a>)</span>
+<span id="cb22-24"><a href="#cb22-24" tabindex="-1"></a></span>
+<span id="cb22-25"><a href="#cb22-25" tabindex="-1"></a>specs_combined <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb22-26"><a href="#cb22-26" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_combined,</span>
+<span id="cb22-27"><a href="#cb22-27" tabindex="-1"></a>  <span class="at">cohortId                 =</span> COHORT_ID,</span>
+<span id="cb22-28"><a href="#cb22-28" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb22-29"><a href="#cb22-29" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb22-30"><a href="#cb22-30" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb22-31"><a href="#cb22-31" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb22-32"><a href="#cb22-32" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb22-33"><a href="#cb22-33" tabindex="-1"></a>)</span>
+<span id="cb22-34"><a href="#cb22-34" tabindex="-1"></a></span>
+<span id="cb22-35"><a href="#cb22-35" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Total specs (4 base domains x 2 windows + 1 cohort x 2 windows):&quot;</span>,</span>
+<span id="cb22-36"><a href="#cb22-36" tabindex="-1"></a>    <span class="fu">length</span>(specs_combined), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb22-37"><a href="#cb22-37" tabindex="-1"></a></span>
+<span id="cb22-38"><a href="#cb22-38" tabindex="-1"></a>results_combined <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb22-39"><a href="#cb22-39" tabindex="-1"></a>  connection, specs_combined,</span>
+<span id="cb22-40"><a href="#cb22-40" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb22-41"><a href="#cb22-41" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb22-42"><a href="#cb22-42" tabindex="-1"></a>)</span>
+<span id="cb22-43"><a href="#cb22-43" tabindex="-1"></a></span>
+<span id="cb22-44"><a href="#cb22-44" tabindex="-1"></a>summary_combined <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(results_combined), <span class="cf">function</span>(nm) {</span>
+<span id="cb22-45"><a href="#cb22-45" tabindex="-1"></a>  df <span class="ot">&lt;-</span> results_combined[[nm]]</span>
+<span id="cb22-46"><a href="#cb22-46" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb22-47"><a href="#cb22-47" tabindex="-1"></a>    <span class="at">analysis_id =</span> nm,</span>
+<span id="cb22-48"><a href="#cb22-48" tabindex="-1"></a>    <span class="at">source      =</span> <span class="cf">if</span> (<span class="fu">nrow</span>(df) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="st">&quot;data&quot;</span> <span class="cf">else</span> <span class="st">&quot;empty&quot;</span>,</span>
+<span id="cb22-49"><a href="#cb22-49" tabindex="-1"></a>    <span class="at">rows        =</span> <span class="fu">nrow</span>(df),</span>
+<span id="cb22-50"><a href="#cb22-50" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb22-51"><a href="#cb22-51" tabindex="-1"></a>  )</span>
+<span id="cb22-52"><a href="#cb22-52" tabindex="-1"></a>}))</span>
+<span id="cb22-53"><a href="#cb22-53" tabindex="-1"></a>summary_combined</span></code></pre></div>
+</div>
+<div id="characterising-a-different-cohort-diclofenac" class="section level2">
+<h2>18. Characterising a different cohort — Diclofenac</h2>
+<p>All examples so far used Celecoxib (id = 1). Switching to a different
+cohort is as simple as changing <code>cohortId</code>.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>specs_diclo <span class="ot">&lt;-</span> <span class="fu">singleNodeSetting</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="at">plan                     =</span> plan_cond,</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>  <span class="at">cohortId                 =</span> <span class="dv">2</span><span class="dt">L</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>  <span class="at">cohortDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>  <span class="at">cohortTable              =</span> COHORT_TBL,</span>
+<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema        =</span> CDM_SCHEMA,</span>
+<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a>  <span class="at">vocabularyDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>  <span class="at">aggregated               =</span> <span class="cn">TRUE</span></span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a>)</span>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a>results_diclo <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a>  connection, specs_diclo,</span>
+<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span></span>
+<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a>)</span>
+<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Diclofenac condition covariates (pre-index):</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a><span class="fu">head</span>(results_diclo[[<span class="st">&quot;1001&quot;</span>]], <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="error-handling-with-stoponerror-false" class="section level2">
+<h2>19. Error handling with <code>stopOnError = FALSE</code></h2>
+<p>When executing many specs, you can continue past failures.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>results_safe <span class="ot">&lt;-</span> <span class="fu">executeSpecs</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  connection, specs_multi,</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>  <span class="at">tempEmulationSchema =</span> TEMP_SCHEMA,</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="at">cleanTempTables     =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  <span class="at">stopOnError         =</span> <span class="cn">FALSE</span></span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>)</span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>failed <span class="ot">&lt;-</span> <span class="fu">vapply</span>(results_safe, <span class="cf">function</span>(df) <span class="sc">!</span><span class="fu">is.null</span>(<span class="fu">attr</span>(df, <span class="st">&quot;error&quot;</span>)), <span class="fu">logical</span>(<span class="dv">1</span>))</span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Failed specs:&quot;</span>, <span class="fu">sum</span>(failed), <span class="st">&quot;/&quot;</span>, <span class="fu">length</span>(results_safe), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</div>
+<div id="cleanup" class="section level2">
+<h2>20. Cleanup</h2>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="fu">disconnect</span>(connection)</span></code></pre></div>
+</div>
+<div id="session-info" class="section level2">
+<h2>Session info</h2>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

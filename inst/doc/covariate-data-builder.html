@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Custom CovariateData Builder — Eunomia Demo</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Custom CovariateData Builder — Eunomia
+Demo</h1>
+
+
+
+<p>This vignette demonstrates how to use
+<strong>OdysseusCharacterizationModule</strong> as a custom covariate
+builder for the <a href="https://ohdsi.github.io/FeatureExtraction/">FeatureExtraction</a>
+package. When you pass an OCM covariate settings object to
+<code>FeatureExtraction::getDbCovariateData()</code>, it returns a
+standard <code>CovariateData</code> (Andromeda) object that plugs
+directly into <a href="https://ohdsi.github.io/CohortMethod/">CohortMethod</a>, <a href="https://ohdsi.github.io/PatientLevelPrediction/">PatientLevelPrediction</a>,
+or any other HADES package that consumes covariates.</p>
+<div id="prerequisites" class="section level2">
+<h2>Prerequisites</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="cf">for</span> (pkg <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;DatabaseConnector&quot;</span>, <span class="st">&quot;Eunomia&quot;</span>, <span class="st">&quot;Andromeda&quot;</span>)) {</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(pkg, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(pkg)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>}</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(OdysseusCharacterizationModule)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(DatabaseConnector)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(Eunomia)</span></code></pre></div>
+</div>
+<div id="connect-to-eunomia" class="section level2">
+<h2>1. Connect to Eunomia</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>connectionDetails <span class="ot">&lt;-</span> <span class="fu">getEunomiaConnectionDetails</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>Eunomia<span class="sc">::</span><span class="fu">createCohorts</span>(connectionDetails)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>connection <span class="ot">&lt;-</span> <span class="fu">connect</span>(connectionDetails)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>COHORT_ID  <span class="ot">&lt;-</span> <span class="dv">1</span><span class="dt">L</span>          <span class="co"># Celecoxib new users</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>CDM_SCHEMA <span class="ot">&lt;-</span> <span class="st">&quot;main&quot;</span></span></code></pre></div>
+</div>
+<div id="create-covariate-settings" class="section level2">
+<h2>2. Create covariate settings</h2>
+<p><code>createOcmCovariateSettings()</code> accepts the same parameters
+as <code>planAnalysis()</code> — analysis windows, base features, cohort
+features, and concept-set features. The object it returns carries an
+attribute <code>fun</code> that tells FeatureExtraction which builder
+function to call.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>ocmSettings <span class="ot">&lt;-</span> <span class="fu">createOcmCovariateSettings</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> <span class="fu">defineAnalysisWindows</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>    <span class="at">startDays =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">365</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>    <span class="at">endDays   =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  ),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">atc =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>  )</span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>)</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="fu">class</span>(ocmSettings)</span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; [1] &quot;covariateSettings&quot;</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="fu">attr</span>(ocmSettings, <span class="st">&quot;fun&quot;</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; [1] &quot;getDbOcmCovariateData&quot;</span></span></code></pre></div>
+</div>
+<div id="standalone-usage-call-the-builder-directly" class="section level2">
+<h2>3. Standalone usage — call the builder directly</h2>
+<p>You do not need FeatureExtraction installed to use the builder.
+<code>getDbOcmCovariateData()</code> runs the full OCM pipeline and
+assembles a CovariateData Andromeda object.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>covData <span class="ot">&lt;-</span> <span class="fu">getDbOcmCovariateData</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">connection        =</span> connection,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">cohortTable       =</span> <span class="st">&quot;main.cohort&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">cohortIds         =</span> <span class="fu">c</span>(COHORT_ID),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">rowIdField        =</span> <span class="st">&quot;subject_id&quot;</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">covariateSettings =</span> ocmSettings,</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">aggregated        =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>)</span></code></pre></div>
+<div id="inspect-the-covariates-table" class="section level3">
+<h3>Inspect the covariates table</h3>
+<p>Each row is a sparse (rowId, covariateId, covariateValue) triple.
+<code>covariateValue</code> is 1 for binary features.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>covDf <span class="ot">&lt;-</span> covData<span class="sc">$</span>covariates <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Total covariate entries:&quot;</span>, <span class="fu">nrow</span>(covDf), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Unique patients:&quot;</span>,        <span class="fu">length</span>(<span class="fu">unique</span>(covDf<span class="sc">$</span>rowId)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Unique covariates:&quot;</span>,      <span class="fu">length</span>(<span class="fu">unique</span>(covDf<span class="sc">$</span>covariateId)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="fu">head</span>(covDf)</span></code></pre></div>
+</div>
+<div id="inspect-the-covariate-reference" class="section level3">
+<h3>Inspect the covariate reference</h3>
+<p>Maps each <code>covariateId</code> to a human-readable name, concept
+ID, and analysis ID.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>refDf <span class="ot">&lt;-</span> covData<span class="sc">$</span>covariateRef <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">head</span>(refDf, <span class="dv">10</span>)</span></code></pre></div>
+</div>
+<div id="inspect-the-analysis-reference" class="section level3">
+<h3>Inspect the analysis reference</h3>
+<p>One row per analysis describing the domain, time window, and whether
+the covariate is binary.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>analysisDf <span class="ot">&lt;-</span> covData<span class="sc">$</span>analysisRef <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>analysisDf</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Andromeda<span class="sc">::</span><span class="fu">close</span>(covData)</span></code></pre></div>
+</div>
+</div>
+<div id="featureextraction-integration" class="section level2">
+<h2>4. FeatureExtraction integration</h2>
+<p>When FeatureExtraction is available, pass <code>ocmSettings</code> as
+<code>covariateSettings</code>. FeatureExtraction reads the
+<code>fun</code> attribute, calls <code>getDbOcmCovariateData()</code>
+internally, and returns the result as a standard
+<code>CovariateData</code> object.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;FeatureExtraction&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  covDataFE <span class="ot">&lt;-</span> FeatureExtraction<span class="sc">::</span><span class="fu">getDbCovariateData</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>    <span class="at">connection            =</span> connection,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>    <span class="at">cdmDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>    <span class="at">cohortDatabaseSchema  =</span> CDM_SCHEMA,</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>    <span class="at">cohortTable           =</span> <span class="st">&quot;cohort&quot;</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>    <span class="at">cohortIds             =</span> <span class="fu">c</span>(COHORT_ID),</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>    <span class="at">covariateSettings     =</span> ocmSettings,</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>    <span class="at">aggregated            =</span> <span class="cn">FALSE</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  )</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Covariates (via FE):&quot;</span>, <span class="fu">nrow</span>(<span class="fu">as.data.frame</span>(covDataFE<span class="sc">$</span>covariates)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>  Andromeda<span class="sc">::</span><span class="fu">close</span>(covDataFE)</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">&quot;FeatureExtraction not installed — skipping integration demo.&quot;</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="combining-with-standard-featureextraction-covariates" class="section level2">
+<h2>5. Combining with standard FeatureExtraction covariates</h2>
+<p>A key benefit of the custom builder pattern is that you can combine
+OCM covariates with FeatureExtraction’s built-in covariates. Pass a
+<strong>list</strong> of settings objects:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;FeatureExtraction&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  feSettings <span class="ot">&lt;-</span> FeatureExtraction<span class="sc">::</span><span class="fu">createCovariateSettings</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>    <span class="at">useDemographicsGender    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="at">useDemographicsAge       =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">useDemographicsIndexYear =</span> <span class="cn">TRUE</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  )</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  combinedCovData <span class="ot">&lt;-</span> FeatureExtraction<span class="sc">::</span><span class="fu">getDbCovariateData</span>(</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>    <span class="at">connection            =</span> connection,</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>    <span class="at">cdmDatabaseSchema     =</span> CDM_SCHEMA,</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>    <span class="at">cohortDatabaseSchema  =</span> CDM_SCHEMA,</span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>    <span class="at">cohortTable           =</span> <span class="st">&quot;cohort&quot;</span>,</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>    <span class="at">cohortIds             =</span> <span class="fu">c</span>(COHORT_ID),</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>    <span class="at">covariateSettings     =</span> <span class="fu">list</span>(feSettings, ocmSettings),</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>    <span class="at">aggregated            =</span> <span class="cn">FALSE</span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a>  )</span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>  covDf <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(combinedCovData<span class="sc">$</span>covariates)</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Total covariate entries (combined):&quot;</span>, <span class="fu">nrow</span>(covDf), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Unique covariates (combined):&quot;</span>,      <span class="fu">length</span>(<span class="fu">unique</span>(covDf<span class="sc">$</span>covariateId)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a>  Andromeda<span class="sc">::</span><span class="fu">close</span>(combinedCovData)</span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">&quot;FeatureExtraction not installed — skipping combined demo.&quot;</span>)</span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="multiple-domains-and-time-windows" class="section level2">
+<h2>6. Multiple domains and time windows</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>ocmSettingsWide <span class="ot">&lt;-</span> <span class="fu">createOcmCovariateSettings</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> <span class="fu">defineAnalysisWindows</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>    <span class="at">startDays =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">365</span>, <span class="sc">-</span><span class="dv">30</span>, <span class="dv">1</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>    <span class="at">endDays   =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,   <span class="sc">-</span><span class="dv">1</span>, <span class="dv">30</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  ),</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">atc =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="st">&quot;start&quot;</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>  )</span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>)</span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>covDataWide <span class="ot">&lt;-</span> <span class="fu">getDbOcmCovariateData</span>(</span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>  <span class="at">connection        =</span> connection,</span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  <span class="at">cohortTable       =</span> <span class="st">&quot;main.cohort&quot;</span>,</span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="at">cohortIds         =</span> <span class="fu">c</span>(COHORT_ID),</span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a>  <span class="at">covariateSettings =</span> ocmSettingsWide,</span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a>  <span class="at">aggregated        =</span> <span class="cn">FALSE</span></span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a>)</span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a></span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Analyses:&quot;</span>,   <span class="fu">nrow</span>(<span class="fu">as.data.frame</span>(covDataWide<span class="sc">$</span>analysisRef)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Covariates:&quot;</span>, <span class="fu">nrow</span>(<span class="fu">as.data.frame</span>(covDataWide<span class="sc">$</span>covariates)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>Andromeda<span class="sc">::</span><span class="fu">close</span>(covDataWide)</span></code></pre></div>
+</div>
+<div id="using-concept-set-features" class="section level2">
+<h2>7. Using concept-set features</h2>
+<p>Define a custom concept set (e.g. hypertension-related conditions)
+and extract it as a binary covariate:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>ocmConceptSet <span class="ot">&lt;-</span> <span class="fu">createOcmCovariateSettings</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">analysisWindows =</span> <span class="fu">defineAnalysisWindows</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>    <span class="at">startDays =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">365</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>    <span class="at">endDays   =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  ),</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">useBaseFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>    <span class="at">condition_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>    <span class="at">condition_era        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>    <span class="at">drug_exposure        =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>    <span class="at">drug_era             =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>    <span class="at">procedure_occurrence =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>    <span class="at">observation          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>    <span class="at">device_exposure      =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>    <span class="at">visit_occurrence     =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>    <span class="at">measurement          =</span> <span class="fu">list</span>(<span class="at">include =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>  ),</span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>  <span class="at">useConceptSetFeatures =</span> <span class="fu">list</span>(</span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>    <span class="at">include =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>    <span class="at">type    =</span> <span class="st">&quot;binary&quot;</span>,</span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>    <span class="at">conceptSets =</span> <span class="fu">list</span>(</span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a>      <span class="at">hypertension =</span> <span class="fu">list</span>(</span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>        <span class="at">items =</span> <span class="fu">list</span>(</span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a>          <span class="fu">list</span>(</span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a>            <span class="at">concept            =</span> <span class="fu">list</span>(<span class="at">CONCEPT_ID =</span> <span class="dv">316866</span><span class="dt">L</span>),</span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a>            <span class="at">includeDescendants =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a>            <span class="at">includeMapped      =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a>            <span class="at">isExcluded         =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a>          )</span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a>        ),</span>
+<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a>        <span class="at">tables =</span> <span class="fu">c</span>(<span class="st">&quot;condition_occurrence&quot;</span>)</span>
+<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a>      )</span>
+<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a>    )</span>
+<span id="cb13-33"><a href="#cb13-33" tabindex="-1"></a>  )</span>
+<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a>)</span>
+<span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a></span>
+<span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a>covDataCS <span class="ot">&lt;-</span> <span class="fu">getDbOcmCovariateData</span>(</span>
+<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a>  <span class="at">connection        =</span> connection,</span>
+<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a>  <span class="at">cdmDatabaseSchema =</span> CDM_SCHEMA,</span>
+<span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a>  <span class="at">cohortTable       =</span> <span class="st">&quot;main.cohort&quot;</span>,</span>
+<span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a>  <span class="at">cohortIds         =</span> <span class="fu">c</span>(COHORT_ID),</span>
+<span id="cb13-41"><a href="#cb13-41" tabindex="-1"></a>  <span class="at">covariateSettings =</span> ocmConceptSet,</span>
+<span id="cb13-42"><a href="#cb13-42" tabindex="-1"></a>  <span class="at">aggregated        =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-43"><a href="#cb13-43" tabindex="-1"></a>)</span>
+<span id="cb13-44"><a href="#cb13-44" tabindex="-1"></a></span>
+<span id="cb13-45"><a href="#cb13-45" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Concept-set covariates:&quot;</span>, <span class="fu">nrow</span>(<span class="fu">as.data.frame</span>(covDataCS<span class="sc">$</span>covariates)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb13-46"><a href="#cb13-46" tabindex="-1"></a><span class="fu">as.data.frame</span>(covDataCS<span class="sc">$</span>covariateRef)</span>
+<span id="cb13-47"><a href="#cb13-47" tabindex="-1"></a></span>
+<span id="cb13-48"><a href="#cb13-48" tabindex="-1"></a>Andromeda<span class="sc">::</span><span class="fu">close</span>(covDataCS)</span></code></pre></div>
+</div>
+<div id="cleanup" class="section level2">
+<h2>Cleanup</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">disconnect</span>(connection)</span></code></pre></div>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<table>
+<colgroup>
+<col width="52%" />
+<col width="47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>createOcmCovariateSettings()</code></td>
+<td>Configure OCM features as a <code>covariateSettings</code>
+object</td>
+</tr>
+<tr class="even">
+<td><code>getDbOcmCovariateData()</code></td>
+<td>Execute the pipeline and return a <code>CovariateData</code>
+Andromeda object</td>
+</tr>
+<tr class="odd">
+<td><code>FeatureExtraction::getDbCovariateData(..., covariateSettings = ocmSettings)</code></td>
+<td>Use OCM as a plug-in builder inside FeatureExtraction</td>
+</tr>
+</tbody>
+</table>
+<p>The returned <code>CovariateData</code> object contains:</p>
+<ul>
+<li><strong><code>covariates</code></strong> — sparse (rowId,
+covariateId, covariateValue) table</li>
+<li><strong><code>covariateRef</code></strong> — covariate metadata
+(name, concept ID, analysis ID)</li>
+<li><strong><code>analysisRef</code></strong> — analysis metadata
+(domain, time window, binary flag)</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
